@@ -28,16 +28,24 @@ import java.util.List;
  */
 public class BinarySearchTree<E extends Comparable<E>> {
 
-    /** Radice; {@code null} identifica l'albero vuoto. */
+    /**
+     * Radice; {@code null} identifica l'albero vuoto.
+     */
     private RecBST root;
-    /** Numero di nodi, equivalente al numero di chiavi distinte. */
+    /**
+     * Numero di nodi, equivalente al numero di chiavi distinte.
+     */
     private int size;
 
-    /** Costruisce un BST vuoto. */
-    public BinarySearchTree() { }
+    /**
+     * Costruisce un BST vuoto.
+     */
+    public BinarySearchTree() {
+    }
 
     /**
      * Costruisce un BST formato da un solo nodo.
+     *
      * @param label chiave del nodo iniziale
      * @throws NullPointerException se {@code label} è null
      */
@@ -49,29 +57,44 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
     /**
      * Verifica se la struttura è vuota.
+     *
      * @return {@code true} quando il BST non ha nodi
      */
-    public boolean isEmpty() { return root == null; }
+    public boolean isEmpty() {
+        return root == null;
+    }
 
     /**
      * Restituisce il numero di chiavi memorizzate.
+     *
      * @return numero di nodi (i duplicati non vengono inseriti)
      */
-    public int size() { return size; }
+    public int size() {
+        return size;
+    }
 
-    /** Svuota l'albero; non conserva collegamenti ai precedenti nodi. */
-    public void clear() { root = null; size = 0; }
+    /**
+     * Svuota l'albero; non conserva collegamenti ai precedenti nodi.
+     */
+    public void clear() {
+        root = null;
+        size = 0;
+    }
 
     /**
      * Calcola l'altezza mediante ricorsione, senza memorizzarla nei nodi.
+     *
      * @return -1 se vuoto, 0 se composto da una foglia, altrimenti il massimo
-     *         numero di archi dalla radice a una foglia
+     * numero di archi dalla radice a una foglia
      */
-    public int getHeight() { return root == null ? -1 : root.computeHeight(); }
+    public int getHeight() {
+        return root == null ? -1 : root.computeHeight();
+    }
 
     /**
      * Accoda a una lista esistente le chiavi del BST in ordine crescente.
      * I precedenti elementi della lista non sono modificati.
+     *
      * @param target lista di destinazione
      * @throws NullPointerException se {@code target} è null
      */
@@ -82,6 +105,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
     /**
      * Crea una lista con tutte le chiavi in ordine crescente.
+     *
      * @return nuova lista contenente tutte le chiavi in ordine crescente
      */
     public List<E> getOrderedLabels() {
@@ -92,6 +116,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
     /**
      * Cerca una chiave rispettando la proprietà di ordinamento del BST.
+     *
      * @param label chiave da cercare
      * @return {@code true} se esiste una chiave equivalente secondo compareTo
      * @throws NullPointerException se {@code label} è null
@@ -103,22 +128,29 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
     /**
      * Individua la chiave minima del BST.
+     *
      * @return minimo, oppure null se il BST è vuoto
      */
-    public E getMin() { return root == null ? null : root.getMinNode().label; }
+    public E getMin() {
+        return root == null ? null : root.getMinNode().label;
+    }
 
     /**
      * Individua la chiave massima del BST.
+     *
      * @return massimo, oppure null se il BST è vuoto
      */
-    public E getMax() { return root == null ? null : root.getMaxNode().label; }
+    public E getMax() {
+        return root == null ? null : root.getMaxNode().label;
+    }
 
     /**
      * Trova la chiave strettamente successiva a una chiave presente nel BST.
      * La chiave indicata deve esistere; se è la massima si restituisce null.
+     *
      * @param label chiave di partenza
      * @return chiave successiva, o null se non esiste
-     * @throws NullPointerException se label è null
+     * @throws NullPointerException     se label è null
      * @throws IllegalArgumentException se label non è presente
      */
     public E getSuccessor(E label) {
@@ -130,9 +162,10 @@ public class BinarySearchTree<E extends Comparable<E>> {
     /**
      * Trova la chiave strettamente precedente a una chiave presente nel BST.
      * La chiave indicata deve esistere; se è la minima si restituisce null.
+     *
      * @param label chiave di partenza
      * @return chiave precedente, o null se non esiste
-     * @throws NullPointerException se label è null
+     * @throws NullPointerException     se label è null
      * @throws IllegalArgumentException se label non è presente
      */
     public E getPredecessor(E label) {
@@ -143,6 +176,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
     /**
      * Inserisce una nuova chiave se non è già presente.
+     *
      * @param label chiave da inserire
      * @return true se è stato creato un nuovo nodo; false per un duplicato
      * @throws NullPointerException se label è null
@@ -163,6 +197,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
     /**
      * Cancella una chiave presente, se esiste.
+     *
      * @param label chiave da eliminare
      * @return true se un nodo è stato rimosso; false se la chiave non esiste
      * @throws NullPointerException se label è null
@@ -179,19 +214,24 @@ public class BinarySearchTree<E extends Comparable<E>> {
     /**
      * Accesso alla radice destinato all'ispezione strutturale durante i test.
      * Non usare questo metodo per modificare l'albero dall'esterno.
+     *
      * @return radice, o null per albero vuoto
      */
-    protected RecBST getRoot() { return root; }
+    protected RecBST getRoot() {
+        return root;
+    }
 
     /**
      * Individua un nodo esistente, o segnala l'assenza della chiave.
+     *
      * @param label etichetta non nulla
      * @return riferimento al nodo cercato
      */
     private RecBST requireNode(E label) {
         if (label == null) throw new NullPointerException("Chiave null");
         RecBST node = root == null ? null : root.search(label);
-        if (node == null) throw new IllegalArgumentException("Chiave assente: " + label);
+        if (node == null)
+            throw new IllegalArgumentException("Chiave assente: " + label);
         return node;
     }
 
@@ -207,7 +247,8 @@ public class BinarySearchTree<E extends Comparable<E>> {
         if (parent == null) root = child;
         else if (parent.left == old) parent.left = child;
         else if (parent.right == old) parent.right = child;
-        else throw new IllegalStateException("Collegamento parent incoerente");
+        else
+            throw new IllegalStateException("Collegamento parent incoerente");
         if (child != null) child.parent = parent;
         old.parent = null;
         old.left = null;
@@ -229,16 +270,20 @@ public class BinarySearchTree<E extends Comparable<E>> {
         /**
          * Crea un nodo foglia senza padre; il collegamento verrà assegnato
          * dall'inserimento nella posizione appropriata.
+         *
          * @param label chiave del nuovo nodo
          */
-        protected RecBST(E label) { this.label = label; }
+        protected RecBST(E label) {
+            this.label = label;
+        }
 
         /**
          * Costruttore esplicito, utile a comprendere la rappresentazione collegata.
          * I link passati devono essere coerenti con l'invariante dei padri.
-         * @param label chiave
-         * @param aLeft sottoalbero sinistro (eventualmente null)
-         * @param aRight sottoalbero destro (eventualmente null)
+         *
+         * @param label   chiave
+         * @param aLeft   sottoalbero sinistro (eventualmente null)
+         * @param aRight  sottoalbero destro (eventualmente null)
          * @param aParent padre (null soltanto per la radice)
          */
         protected RecBST(E label, RecBST aLeft, RecBST aRight, RecBST aParent) {
@@ -248,59 +293,84 @@ public class BinarySearchTree<E extends Comparable<E>> {
             this.parent = aParent;
         }
 
-    /**
+        /**
          * Legge l'etichetta del nodo.
+         *
          * @return chiave del nodo
          */
-        protected E getLabel() { return label; }
+        protected E getLabel() {
+            return label;
+        }
 
-    /**
+        /**
          * Aggiorna l'etichetta del nodo.
+         *
          * @param label nuova etichetta, che deve rispettare l'ordinamento del BST
          */
-        protected void setLabel(E label) { this.label = label; }
+        protected void setLabel(E label) {
+            this.label = label;
+        }
 
-    /**
+        /**
          * Accede al sottoalbero sinistro.
+         *
          * @return figlio sinistro (null se assente)
          */
-        protected RecBST getLeft() { return left; }
+        protected RecBST getLeft() {
+            return left;
+        }
 
-    /**
+        /**
          * Aggiorna il riferimento al figlio sinistro.
+         *
          * @param left nuovo figlio sinistro
          */
-        protected void setLeft(RecBST left) { this.left = left; }
+        protected void setLeft(RecBST left) {
+            this.left = left;
+        }
 
-    /**
+        /**
          * Accede al sottoalbero destro.
+         *
          * @return figlio destro (null se assente)
          */
-        protected RecBST getRight() { return right; }
+        protected RecBST getRight() {
+            return right;
+        }
 
-    /**
+        /**
          * Aggiorna il riferimento al figlio destro.
+         *
          * @param right nuovo figlio destro
          */
-        protected void setRight(RecBST right) { this.right = right; }
+        protected void setRight(RecBST right) {
+            this.right = right;
+        }
 
-    /**
+        /**
          * Accede al riferimento verso il padre.
+         *
          * @return padre (null per la radice)
          */
-        protected RecBST getParent() { return parent; }
+        protected RecBST getParent() {
+            return parent;
+        }
 
-    /**
+        /**
          * Aggiorna il riferimento al nodo padre.
+         *
          * @param parent nuovo padre
          */
-        protected void setParent(RecBST parent) { this.parent = parent; }
+        protected void setParent(RecBST parent) {
+            this.parent = parent;
+        }
 
         /**
          * TODO BST 1 - Calcolo ricorsivo dell'altezza.
          *
          * <p>Altezza(null) = -1; altezza(foglia) = 0. Calcolare ricorsivamente
          * l'altezza dei figli esistenti, e restituire 1 + il massimo.
+         *
          * @return altezza del sottoalbero con questa radice
          */
         protected int computeHeight() {
@@ -314,6 +384,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
          * <p>Confrontare la chiave con label mediante compareTo. In caso di
          * uguaglianza ritornare this, altrimenti cercare nel figlio corretto;
          * se tale figlio non esiste ritornare null.
+         *
          * @param key chiave da cercare, non nulla
          * @return il nodo con chiave equivalente, oppure null
          */
@@ -328,6 +399,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
          * <p>Se una chiave è già presente (compareTo == 0), ritornare false.
          * Altrimenti scendere nel figlio appropriato. Se il figlio manca,
          * creare una foglia, collegarla e impostare il riferimento parent.
+         *
          * @param key chiave non nulla
          * @return true quando viene effettivamente creato un nodo
          */
@@ -342,6 +414,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
          * <p>Aggiungere le chiavi alla lista fornita SENZA creare nuove liste
          * nelle chiamate ricorsive: in questo modo si evita di copiare ogni
          * volta i risultati parziali.
+         *
          * @param result lista non nulla, modificata in-place
          */
         protected void addLabelsInOrder(List<E> result) {
@@ -351,6 +424,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
         /**
          * Esempio fornito: usa addLabelsInOrder per ottenere una nuova lista.
+         *
          * @return chiavi del sottoalbero in ordine crescente
          */
         protected List<E> inOrderVisit() {
@@ -361,6 +435,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
         /**
          * Esempio fornito: il minimo è il nodo raggiunto seguendo left.
+         *
          * @return nodo con chiave minima nel sottoalbero
          */
         protected RecBST getMinNode() {
@@ -369,6 +444,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
 
         /**
          * Esempio fornito: il massimo è il nodo raggiunto seguendo right.
+         *
          * @return nodo con chiave massima nel sottoalbero
          */
         protected RecBST getMaxNode() {
@@ -385,6 +461,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
          *
          * <p>Non costruire un insieme di antenati: sono sufficienti due
          * riferimenti a nodi e memoria ausiliaria O(1).
+         *
          * @return nodo successore, o null per la chiave massima
          */
         protected RecBST getSuccessorNode() {
@@ -399,6 +476,7 @@ public class BinarySearchTree<E extends Comparable<E>> {
          * sottoalbero. Altrimenti risalire attraverso parent finché il nodo
          * corrente è un figlio SINISTRO, cercando il primo antenato da cui
          * si sale partendo dal figlio DESTRO.
+         *
          * @return nodo predecessore, o null per la chiave minima
          */
         protected RecBST getPredecessorNode() {
